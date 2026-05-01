@@ -118,8 +118,15 @@
     <div class="task-box">
         {% for i in todo %}
         <div class="task">
+            {% if i.completed %}
+                <strike>{{ i.title }}</strike>
+            {% else %}
+                <span>{{ i.title }}</span>
+            {% endif %}
+    
 
             <div>
+
                 <span>{{ i.title }}</span>
                 <span class="priority {{ i.priority }}">
                     {{ i.priority }}
@@ -129,7 +136,7 @@
 
             <div class="buttons">
                 <a href ='delete/{{i.id}}/'>Delete</a>
-                <button>Edit</button>
+                <a href ='edit/{{i.id}}'>Edit</a>
             </div>
 
         </div>

@@ -3,5 +3,6 @@ from . import views
 
 urlpatterns = [
     path('', views.index, name='index'),
-    path('delete/<int:id>/',views.delete)
+    path('delete/<int:id>/',views.delete),
+    path('edit/<int:id>/',views.edit)
 ]
