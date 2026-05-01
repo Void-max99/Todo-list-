@@ -1,0 +1,21 @@
+from django.shortcuts import render, redirect
+from .models import Task
+
+
+def index(request):
+    todo = Task.objects.all()
+
+    if request.method == 'POST':
+        title = request.POST.get('item')
+        desc = request.POST.get('desc')
+        priority = request.POST.get('priority')
+
+        Task.objects.create(
+            title=title,
+            desc=desc,
+            priority=priority
+        )
+
+        return redirect('index')
+
+    return render(request, 'index.html', {'todo': todo})
